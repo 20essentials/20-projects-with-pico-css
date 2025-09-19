@@ -1,0 +1,533 @@
+<section class='body'>
+  <div class='container'>
+    <h3>Hover</h3>
+    <ul class='swatches'></ul>
+  </div>
+</section>
+
+<style is:global>
+  :root {
+    --ease: linear(
+      0 0%,
+      0.2342 12.49%,
+      0.4374 24.99%,
+      0.6093 37.49%,
+      0.6835 43.74%,
+      0.7499 49.99%,
+      0.8086 56.25%,
+      0.8593 62.5%,
+      0.9023 68.75%,
+      0.9375 75%,
+      0.9648 81.25%,
+      0.9844 87.5%,
+      0.9961 93.75%,
+      1 100%
+    );
+  }
+
+  .container {
+    width: 80.31vmax;
+    padding: 1.04vmax;
+    max-width: calc(90vw - 2.08vmax);
+    margin-top: 3.13vmax;
+    clip-path: inset(-100% -100% 0 -100%);
+    position: relative;
+    touch-action: none;
+
+    h3 {
+      font-weight: 600;
+      position: absolute;
+      bottom: 100%;
+      font-size: 2.08vmax;
+      left: 2.08vmax;
+      margin: 0;
+    }
+
+    ul {
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(calc(var(--swatch-count) + 3), 1fr);
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      pointer-events: none;
+      translate: 0 calc(var(--offset-y) * 1%);
+    }
+
+    li {
+      position: relative;
+      aspect-ratio: 1 / 4;
+      pointer-events: all;
+      --delay: calc(sin(((var(--i)) / var(--swatch-count)) * 45deg) * 1s);
+      animation: enter 0.2s var(--delay) var(--ease) both;
+
+      &:hover {
+        /* z-index: 999; */
+      }
+    }
+
+    li button:is(:hover) {
+      translate: 0 calc(clamp(0.9, var(--power), 1) * (var(--distance, 40) * -1.3%));
+    }
+  }
+
+  @keyframes enter {
+    0% {
+      translate: 0 100%;
+    }
+  }
+
+  [data-dark='true'] button {
+    color: #fff;
+  }
+  [data-dark='false'] button {
+    color: #000;
+  }
+
+  li button {
+    container-type: inline-size;
+    font-family: 'Montserrat', serif;
+    font-weight: 600;
+    background: var(--color);
+    width: 400%;
+    aspect-ratio: 3/4;
+    display: grid;
+    place-items: start;
+    position: absolute;
+    border: 0;
+    rotate: calc(var(--power, 0) * (calc(var(--rotate, 0) * 1deg)));
+    translate: 0 calc(clamp(0, var(--power), 1) * (var(--distance, 40) * -1%));
+    transition:
+      translate 0.12s,
+      rotate 0.12s;
+    transition-timing-function: var(--ease);
+    outline-color: red;
+    padding: 1.04vmax;
+    border-radius: 1.25vmax;
+    outline-offset: 0.21vmax;
+    cursor: pointer;
+
+    img {
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 1vmax;
+      opacity: 0;
+      object-fit: cover;
+      translate: 0 50%;
+      transition: all 0.22s var(--ease);
+    }
+  }
+
+  li button:is(:hover, :focus-visible) img {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  li button:hover {
+    z-index: 999;
+  }
+
+  @layer base {
+    :root {
+      --font-size-min: 16;
+      --font-size-max: 20;
+      --font-ratio-min: 1.2;
+      --font-ratio-max: 1.33;
+      --font-width-min: 375;
+      --font-width-max: 1500;
+    }
+
+    html {
+      color-scheme: light dark;
+    }
+
+    [data-theme='light'] {
+      color-scheme: light only;
+    }
+
+    [data-theme='dark'] {
+      color-scheme: dark only;
+    }
+
+    :where(.fluid) {
+      font-size: 3vmax;
+    }
+
+    .body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
+        Helvetica, Arial, sans-serif, system-ui;
+    }
+
+    .body::before {
+      --size: 45px;
+      --line: color-mix(in hsl, canvasText, transparent 70%);
+      content: '';
+      height: 100vh;
+      width: 100vw;
+      position: fixed;
+      background:
+        linear-gradient(90deg, var(--line) 1px, transparent 1px var(--size)) 50%
+          50% / var(--size) var(--size),
+        linear-gradient(var(--line) 1px, transparent 1px var(--size)) 50% 50% /
+          var(--size) var(--size);
+      mask: linear-gradient(-20deg, transparent 60%, white);
+      top: 0;
+      transform-style: flat;
+      pointer-events: none;
+      z-index: -1;
+    }
+  }
+</style>
+
+<script>
+  import { Pane } from 'tweakpane';
+  import gsap from 'gsap';
+  import Color from 'color';
+  import { baseUrl } from '@/utils/functions';
+
+  const arrayCards = [
+    {
+      title: 'Glowing Location',
+      repo: 'https://github.com/20essentials/project-000-756',
+      localImage: '/assets/n756.avif',
+      id: '001'
+    },
+    {
+      title: 'Scroll Move',
+      repo: 'https://github.com/20essentials/project-000-762',
+      localImage: '/assets/n762.avif',
+      id: '002'
+    },
+    {
+      title: 'Stant',
+      repo: 'https://github.com/20essentials/project-000-768',
+      localImage: '/assets/n768.avif',
+      id: '003'
+    },
+    {
+      title: 'Struff',
+      repo: 'https://github.com/20essentials/project-000-771',
+      localImage: '/assets/n771.avif',
+      id: '004'
+    },
+    {
+      title: 'Selector',
+      repo: 'https://github.com/20essentials/project-000-779',
+      localImage: '/assets/n779.avif',
+      id: '005'
+    },
+    {
+      title: 'Cypress Pattern',
+      repo: 'https://github.com/20essentials/project-000-555',
+      localImage: '/assets/n555.avif',
+      id: '006'
+    },
+    {
+      title: 'Scrolling Bg',
+      repo: 'https://github.com/20essentials/project-000-562',
+      localImage: '/assets/n562.avif',
+      id: '007'
+    },
+    {
+      title: 'Trem',
+      repo: 'https://github.com/20essentials/project-000-382',
+      localImage: '/assets/n382.avif',
+      id: '008'
+    },
+    {
+      title: 'Portfolio Simulation',
+      repo: 'https://github.com/20essentials/project-000-834',
+      localImage: '/assets/n834.avif',
+      id: '009'
+    },
+    {
+      title: 'Gotted pattern',
+      repo: 'https://github.com/20essentials/project-000-543',
+      localImage: '/assets/n543.avif',
+      id: '010'
+    },
+    {
+      title: 'Splant',
+      repo: 'https://github.com/20essentials/project-000-855',
+      localImage: '/assets/n855.avif',
+      id: '011'
+    },
+    {
+      title: 'Ledux',
+      repo: 'https://github.com/20essentials/project-000-866',
+      localImage: '/assets/n866.avif',
+      id: '012'
+    },
+    {
+      title: 'Ginter',
+      repo: 'https://github.com/20essentials/project-000-874',
+      localImage: '/assets/n874.avif',
+      id: '013'
+    },
+    {
+      title: 'Lupsi',
+      repo: 'https://github.com/20essentials/project-000-885',
+      localImage: '/assets/n885.avif',
+      id: '014'
+    },
+    {
+      title: 'Distor',
+      repo: 'https://github.com/20essentials/project-000-894',
+      localImage: '/assets/n894.avif',
+      id: '015'
+    },
+    {
+      title: 'Invert',
+      repo: 'https://github.com/20essentials/project-000-904',
+      localImage: '/assets/n904.avif',
+      id: '016'
+    },
+    {
+      title: 'Feeld',
+      repo: 'https://github.com/20essentials/project-000-915',
+      localImage: '/assets/n915.avif',
+      id: '017'
+    },
+    {
+      title: 'Extrucst',
+      repo: 'https://github.com/20essentials/project-000-920',
+      localImage: '/assets/n920.avif',
+      id: '018'
+    },
+    {
+      title: 'Tablas',
+      repo: 'https://github.com/20essentials/project-000-945',
+      localImage: '/assets/n945.avif',
+      id: '019'
+    },
+    {
+      title: 'Santi',
+      repo: 'https://github.com/20essentials/project-000-927',
+      localImage: '/assets/n927.avif',
+      id: '020'
+    }
+  ];
+
+  type AnyObj = any;
+
+  interface Config {
+    theme: 'system' | 'light' | 'dark';
+    swatches: number;
+    threshold: number;
+    start: number;
+    distance: number;
+    rotation: number;
+    out: string;
+    in: string;
+  }
+
+  const config: Config = {
+    theme: 'system',
+    swatches: 20,
+    threshold: 120,
+    start: 72,
+    distance: 42,
+    rotation: -5,
+    out: 'power2.out',
+    in: 'power4.in'
+  };
+
+  const setters: AnyObj[] = [];
+  const list = document.querySelector('ul.swatches') as HTMLUListElement;
+  const eases: { in: AnyObj; out: AnyObj } = {
+    in: (gsap as AnyObj).parseEase(config.in),
+    out: (gsap as AnyObj).parseEase(config.out)
+  };
+
+  const generateSwatches = () => {
+    setters.length = 0;
+    list.innerHTML = `
+    ${new Array(config.swatches)
+      .fill(undefined)
+      .map((_, index) => {
+        const color = `hsl(0, 0%, ${Math.round(
+          (0.25 + (index / config.swatches) * 0.75) * 100
+        )}%)`;
+        const newColor = Color(color);
+        const { localImage, repo, title } = arrayCards[index];
+        return `
+            <li data-dark="${newColor.isDark()}" style="--color: ${color}; --i: ${index};" data-anchor="${repo}">
+              <button data-color="${color}">
+                <img src="${baseUrl(localImage)}" />
+              </button>
+            </li>
+          `;
+      })
+      .join('')}
+  `;
+    list.style.setProperty('--swatch-count', String(config.swatches));
+  };
+
+  const syncWave = ({ x: pointerX, type, target }: AnyObj) => {
+    let x = pointerX;
+    if (type === 'focus') {
+      x = (target as HTMLElement).getBoundingClientRect().left;
+    }
+    // all you care about is normalizing the center point of each list item against the cursor position
+    for (let i = 0; i < list.children.length; i++) {
+      if (!setters[i])
+        setters[i] = (gsap as AnyObj).utils.pipe(
+          ({ distance, width }: { distance: number; width: number }) => {
+            const clamped = (gsap as AnyObj).utils.clamp(
+              -config.threshold,
+              config.threshold,
+              distance + width * 0.5
+            );
+            return { clamped, width };
+          },
+          ({ clamped, width }: { clamped: number; width: number }) => {
+            const mapped = (gsap as AnyObj).utils.mapRange(
+              -config.threshold,
+              config.threshold,
+              -1,
+              1
+            )(clamped);
+            return { mapped, active: Math.abs(clamped) <= width * 0.4 };
+          },
+          ({ mapped, active }: { mapped: number; active: boolean }) => {
+            const offset = active ? 0 : 0;
+            return mapped > 0
+              ? 1 - eases.in(mapped) - offset
+              : 1 - eases.out(Math.abs(mapped)) - offset;
+          },
+          (gsap as AnyObj).quickSetter(list.children[i] as HTMLElement, '--power')
+        );
+      const child = list.children[i] as HTMLElement;
+      const { left, width } = child.getBoundingClientRect();
+
+      setters[i]({
+        distance: x - (left + width * 0.5),
+        width
+      });
+    }
+  };
+
+  const settleWave = () => {
+    for (const setter of setters) setter(0);
+  };
+  const goToPage = (event: PointerEvent) => {
+    const li = (event.target as HTMLElement).closest('li');
+    const anchor = li?.dataset.anchor;
+
+    if (!anchor) return;
+
+    window.open(anchor, '_blank');
+  };
+
+  list.addEventListener('click', goToPage);
+  list.addEventListener('pointermove', syncWave);
+  list.addEventListener('pointerleave', settleWave);
+  list.addEventListener('focus', syncWave, true);
+  list.addEventListener('blur', settleWave, true);
+
+  // all your tweakpane stuff goes here
+  const ctrl = new Pane({
+    title: 'Config',
+    expanded: false
+  });
+
+  const update = () => {
+    document.documentElement.dataset.theme = config.theme;
+    list.style.setProperty('--offset-y', String(config.start));
+    list.style.setProperty('--distance', String(config.distance));
+    list.style.setProperty('--rotate', String(config.rotation));
+    eases.in = (gsap as AnyObj).parseEase(config.in);
+    eases.out = (gsap as AnyObj).parseEase(config.out);
+  };
+
+  const sync = (event: AnyObj) => {
+    if (
+      !(document as AnyObj).startViewTransition ||
+      event.target.controller.view.labelElement.innerText !== 'Theme'
+    )
+      return update();
+    (document as AnyObj).startViewTransition(() => update());
+  };
+
+  const easings: AnyObj = {
+    none: 'none',
+    'power1.in': 'power1.in',
+    'power2.in': 'power2.in',
+    'power3.in': 'power3.in',
+    'power4.in': 'power4.in',
+    'power1.out': 'power1.out',
+    'power2.out': 'power2.out',
+    'power3.out': 'power3.out',
+    'power4.out': 'power4.out',
+    'power1.inOut': 'power1.inOut',
+    'power2.inOut': 'power2.inOut',
+    'power3.inOut': 'power3.inOut',
+    'power4.inOut': 'power4.inOut',
+    'back.in': 'back.in',
+    'back.out': 'back.out',
+    'back.inOut': 'back.inOut',
+    'sine.in': 'sine.in',
+    'sine.out': 'sine.out',
+    'sine.inOut': 'sine.inOut',
+    'circ.in': 'circ.in',
+    'circ.out': 'circ.out',
+    'circ.inOut': 'circ.inOut'
+  };
+
+  ctrl.addBinding(config, 'threshold', {
+    label: 'Threshold',
+    min: 50,
+    max: 400,
+    step: 1
+  });
+  ctrl.addBinding(config, 'in', {
+    label: 'Ease In',
+    options: easings
+  });
+  ctrl.addBinding(config, 'out', {
+    label: 'Ease Out',
+    options: easings
+  });
+  ctrl.addBinding(config, 'start', {
+    min: 50,
+    max: 90,
+    step: 1,
+    label: 'Start'
+  });
+  ctrl.addBinding(config, 'distance', {
+    min: 10,
+    max: 60,
+    step: 1,
+    label: 'Travel'
+  });
+  ctrl.addBinding(config, 'rotation', {
+    min: -15,
+    max: 15,
+    step: 1,
+    label: 'Rotate'
+  });
+  ctrl
+    .addBinding(config, 'swatches', {
+      label: 'Count',
+      min: 6,
+      max: 20,
+      step: 1
+    })
+    .on('change', () => generateSwatches());
+  ctrl.addBinding(config, 'theme', {
+    label: 'Theme',
+    options: {
+      System: 'system',
+      Light: 'light',
+      Dark: 'dark'
+    }
+  });
+
+  ctrl.on('change', sync);
+  update();
+  generateSwatches();
+</script>

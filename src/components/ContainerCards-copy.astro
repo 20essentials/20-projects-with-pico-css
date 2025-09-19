@@ -1,0 +1,139 @@
+---
+const arrayCards = [
+  {
+    title: 'Glowing Location',
+    repo: 'https://github.com/20essentials/project-000-756',
+    localImage: '/assets/n756.avif',
+    id: '001'
+  },
+  {
+    title: 'Scroll Move',
+    repo: 'https://github.com/20essentials/project-000-762',
+    localImage: '/assets/n762.avif',
+    id: '002'
+  },
+  {
+    title: 'Stant',
+    repo: 'https://github.com/20essentials/project-000-768',
+    localImage: '/assets/n768.avif',
+    id: '003'
+  },
+  {
+    title: 'Struff',
+    repo: 'https://github.com/20essentials/project-000-771',
+    localImage: '/assets/n771.avif',
+    id: '004'
+  },
+  {
+    title: 'Selector',
+    repo: 'https://github.com/20essentials/project-000-779',
+    localImage: '/assets/n779.avif',
+    id: '005'
+  },
+  {
+    title: 'Cypress Pattern',
+    repo: 'https://github.com/20essentials/project-000-555',
+    localImage: '/assets/n555.avif',
+    id: '006'
+  },
+  {
+    title: 'Scrolling Bg',
+    repo: 'https://github.com/20essentials/project-000-562',
+    localImage: '/assets/n562.avif',
+    id: '007'
+  },
+  {
+    title: 'Trem',
+    repo: 'https://github.com/20essentials/project-000-382',
+    localImage: '/assets/n382.avif',
+    id: '008'
+  },
+  {
+    title: 'Portfolio Simulation',
+    repo: 'https://github.com/20essentials/project-000-834',
+    localImage: '/assets/n834.avif',
+    id: '009'
+  },
+  {
+    title: 'Gotted pattern',
+    repo: 'https://github.com/20essentials/project-000-543',
+    localImage: '/assets/n543.avif',
+    id: '010'
+  },
+  {
+    title: 'Splant',
+    repo: 'https://github.com/20essentials/project-000-855',
+    localImage: '/assets/n855.avif',
+    id: '011'
+  },
+  {
+    title: 'Ledux',
+    repo: 'https://github.com/20essentials/project-000-866',
+    localImage: '/assets/n866.avif',
+    id: '012'
+  },
+  {
+    title: 'Ginter',
+    repo: 'https://github.com/20essentials/project-000-874',
+    localImage: '/assets/n874.avif',
+    id: '013'
+  },
+  {
+    title: 'Lupsi',
+    repo: 'https://github.com/20essentials/project-000-885',
+    localImage: '/assets/n885.avif',
+    id: '014'
+  },
+  {
+    title: 'Distor',
+    repo: 'https://github.com/20essentials/project-000-894',
+    localImage: '/assets/n894.avif',
+    id: '015'
+  },
+  {
+    title: 'Invert',
+    repo: 'https://github.com/20essentials/project-000-904',
+    localImage: '/assets/n904.avif',
+    id: '016'
+  },
+  {
+    title: 'Feeld',
+    repo: 'https://github.com/20essentials/project-000-915',
+    localImage: '/assets/n915.avif',
+    id: '017'
+  },
+  {
+    title: 'Extrucst',
+    repo: 'https://github.com/20essentials/project-000-920',
+    localImage: '/assets/n920.avif',
+    id: '018'
+  },
+  {
+    title: 'Tablas',
+    repo: 'https://github.com/20essentials/project-000-945',
+    localImage: '/assets/n945.avif',
+    id: '019'
+  },
+  {
+    title: 'Santi',
+    repo: 'https://github.com/20essentials/project-000-927',
+    localImage: '/assets/n927.avif',
+    id: '020'
+  }
+];
+---
+
+<section class='am-container-cards'>
+  {arrayCards.map(({ id, localImage, repo, title }) => <aside class='card' />)}
+</section>
+
+<style>
+  .am-container-cards {
+    min-height: 100vh;
+    display: grid;
+    padding: 2.2vmax;
+    gap: 2.2vmax;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17vmax, 1fr));
+  }
+</style>
